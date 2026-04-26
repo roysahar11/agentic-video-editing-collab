@@ -10,7 +10,7 @@ One-time setup for the agentic-video-editing-collab skill suite.
   - [`ffmpeg`](https://ffmpeg.org/) — `brew install ffmpeg`
   - [`ffmpeg-full`](https://github.com/Homebrew/homebrew-core) — `brew install ffmpeg-full` (only required for `/ffmpeg-editing`'s text/subtitle/Hebrew RTL features)
 - Python 3.9–3.13 (only required for `/fcp-xml`)
-- (Optional companion) [`transcribe-skill`](https://github.com/roysahar11/transcribe-skill) — if you want `/video-editing` to use transcription for content analysis
+- A transcription skill installed at `/transcribe` — required for content analysis in `/video-editing`. **Recommended:** [`transcribe-skill`](https://github.com/roysahar11/transcribe-skill) (whisper-cpp, Hebrew via ivrit-ai). See Step 4 below.
 
 ## Step 1 — Install the skills
 
@@ -69,18 +69,20 @@ Should print `True`.
 
 > Note: the `.venv/` is gitignored. You set it up once locally; it's not part of the repo.
 
-## Step 4 — (Optional) Install the transcribe skill
+## Step 4 — Install the transcription skill
 
-The `/video-editing` skill references `/transcribe` for content analysis (frame extraction + speech-to-text). If you want that, install the separate transcribe-skill repo:
+The `/video-editing` skill calls `/transcribe` for content analysis (speech-to-text with timestamps), which is essential for identifying quotable moments and planning cuts around speech boundaries. You need a skill installed at the `/transcribe` path.
+
+**Recommended:** install my companion [`transcribe-skill`](https://github.com/roysahar11/transcribe-skill) — whisper-cpp-based, runs locally, strong Hebrew support via ivrit-ai:
 
 ```bash
 git clone https://github.com/roysahar11/transcribe-skill.git ~/skill-repository/transcribe-skill
 ln -s ~/skill-repository/transcribe-skill/transcribe ~/.claude/skills/transcribe
 ```
 
-Then follow that repo's [SETUP.md](https://github.com/roysahar11/transcribe-skill/blob/main/SETUP.md) for whisper-cpp and model installation.
+Then follow that repo's [SETUP.md](https://github.com/roysahar11/transcribe-skill/blob/main/SETUP.md) for whisper-cpp installation and model downloads.
 
-If you don't install transcribe-skill, `/video-editing` will still work — it just won't do transcription-based content analysis.
+**Alternative:** if you prefer a different transcription tool (cloud Whisper API, AssemblyAI, Deepgram, etc.), write your own skill that produces text with timestamps and install it at `/transcribe`. The `/video-editing` skill doesn't care about the implementation — only that `/transcribe` exists and produces timestamped output.
 
 ## Step 5 — Verify
 

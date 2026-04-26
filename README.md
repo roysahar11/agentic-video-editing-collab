@@ -20,9 +20,13 @@ Most "AI video editing" tools target full automation — the agent watches the f
 | **`/video-rotation-fix`** | Detect and bake rotation metadata into pixels. Required preprocessing for phone/WhatsApp footage that NLEs ignore. |
 | **`/ffmpeg-gif`** | Standalone GIF generation with palette optimization. Helper, not part of the editing workflow. |
 
-## Companion skill (separate repo)
+## Required companion: a transcription skill
 
-- **[`/transcribe`](https://github.com/roysahar11/transcribe-skill)** — speech-to-text with timestamps using whisper-cpp. Referenced from `/video-editing` for content analysis. Install separately if you want transcription support.
+The `/video-editing` workflow relies on transcription for content analysis — identifying quotable moments by timecode, understanding dialogue, planning cuts around speech boundaries. You need **a skill installed at `/transcribe`** that produces text with timestamps from media files.
+
+**Recommended:** [`transcribe-skill`](https://github.com/roysahar11/transcribe-skill) — my whisper-cpp-based companion repo. Strong Hebrew support via ivrit-ai models, all Whisper-supported languages, runs locally. Install instructions in the [SETUP.md here](SETUP.md#step-4--install-the-transcription-skill).
+
+If you prefer a different transcription tool (cloud Whisper, AssemblyAI, etc.), you can write your own skill and install it at the `/transcribe` path. The `/video-editing` skill just calls `/transcribe` and expects timestamped output.
 
 ## Installation
 
