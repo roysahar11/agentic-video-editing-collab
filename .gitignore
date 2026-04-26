@@ -1,0 +1,14 @@
+.DS_Store
+*/.DS_Store
+**/.DS_Store
+.env
+.env.*
+*/.env
+**/.env
+node_modules/
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+*/.venv/
+**/.venv/
